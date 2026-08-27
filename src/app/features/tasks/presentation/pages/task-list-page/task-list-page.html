@@ -1,0 +1,45 @@
+<div class="app-shell">
+  <header class="tasks-header">
+    <div>
+      <h1>Mis tareas</h1>
+    </div>
+    <button mat-flat-button color="primary" (click)="openCreateDialog()">
+      <span class="material-symbols-rounded">add</span>
+      Agregar
+    </button>
+  </header>
+
+  @if (tasksStore.loading()) {
+    <mat-progress-bar mode="indeterminate" class="tasks-progress" />
+  }
+
+
+  <mat-button-toggle-group
+    [value]="tasksStore.filter()"
+    (change)="setFilter($event.value)"
+    hideSingleSelectionIndicator
+    class="tasks-filter"
+  >
+    <mat-button-toggle value="all">Todas</mat-button-toggle>
+    <mat-button-toggle value="pending">Pendientes</mat-button-toggle>
+    <mat-button-toggle value="completed">Completadas</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <div class="app-card tasks-list">
+    @for (task of tasksStore.filteredTasks(); track task.id) {
+      <app-task-item
+        [task]="task"
+        (toggle)="toggle($event)"
+        (edit)="openEditDialog($event)"
+        (delete)="confirmDelete($event)"
+      />
+    } @empty {
+      @if (!tasksStore.loading()) {
+        <div class="app-empty-state">
+          <span class="material-symbols-rounded" style="font-size: 40px;">task_alt</span>
+          <p>No tienes tareas aquí todavía.</p>
+        </div>
+      }
+    }
+  </div>
+</div>

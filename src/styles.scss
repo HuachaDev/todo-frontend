@@ -1,0 +1,73 @@
+@use '@angular/material' as mat;
+
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,     
+      tertiary: mat.$blue-palette,
+    ),
+    typography: (
+      plain-family: '"Nunito Sans", "Open Sans", system-ui, sans-serif',
+      brand-family: '"Nunito Sans", "Open Sans", system-ui, sans-serif',
+    ),
+    density: 0,
+  ));
+}
+
+:root {
+  --app-bg: #f8f9fa;            
+  --app-surface: #ffffff;
+  --app-border: #dee2e6;         
+  --app-text-muted: #6c757d;       
+  --app-radius: 8px;               
+  --app-danger: #dc3545;          
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--app-bg);
+  font-family: 'Nunito Sans', 'Open Sans', system-ui, sans-serif;
+  color: #212529;                 
+}
+
+.mat-typography {
+  font-family: 'Nunito Sans', 'Open Sans', system-ui, sans-serif;
+}
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+}
+
+.app-empty-state {
+  text-align: center;
+  color: var(--app-text-muted);
+  padding: 48px 16px;
+}
+
+.app-full-width {
+  width: 100%;
+}
+
+.app-spacer {
+  flex: 1 1 auto;
+}

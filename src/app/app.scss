@@ -1,0 +1,20 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  color: #1f2420;
+  gap: 8px;
+}
+
+.app-toolbar__title {
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.app-toolbar__user {
+  font-size: 0.9rem;
+  color: var(--app-text-muted);
+  margin-right: 4px;
+}

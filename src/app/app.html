@@ -1,0 +1,14 @@
+@if (authStore.isAuthenticated()) {
+  <mat-toolbar class="app-toolbar">
+    <span class="app-toolbar__title">ToDo App</span>
+    <span class="app-spacer"></span>
+    @if (authStore.user(); as user) {
+      <span class="app-toolbar__user">{{ user.name }}</span>
+    }
+    <button mat-icon-button (click)="logout()" matTooltip="Cerrar sesión" aria-label="Cerrar sesión">
+      <span class="material-symbols-rounded">logout</span>
+    </button>
+  </mat-toolbar>
+}
+
+<router-outlet />

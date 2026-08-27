@@ -1,0 +1,48 @@
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--app-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.task-item__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.task-item__title {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.task-item__description {
+  font-size: 0.85rem;
+  color: var(--app-text-muted);
+  word-break: break-word;
+}
+
+.task-item__actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.task-item--done {
+  .task-item__title {
+    text-decoration: line-through;
+    color: var(--app-text-muted);
+  }
+
+  .task-item__description {
+    text-decoration: line-through;
+  }
+}

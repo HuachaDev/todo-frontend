@@ -1,0 +1,23 @@
+<div class="task-item" [class.task-item--done]="task().completed">
+  <mat-checkbox
+    [checked]="task().completed"
+    (change)="toggle.emit(task())"
+    [attr.aria-label]="task().completed ? 'Marcar como pendiente' : 'Marcar como completada'"
+  />
+
+  <div class="task-item__body">
+    <span class="task-item__title">{{ task().title }}</span>
+    @if (task().description) {
+      <span class="task-item__description">{{ task().description }}</span>
+    }
+  </div>
+
+  <div class="task-item__actions">
+    <button mat-icon-button matTooltip="Editar" (click)="edit.emit(task())">
+      <span class="material-symbols-rounded">edit</span>
+    </button>
+    <button mat-icon-button matTooltip="Eliminar" (click)="delete.emit(task())">
+      <span class="material-symbols-rounded">delete</span>
+    </button>
+  </div>
+</div>
